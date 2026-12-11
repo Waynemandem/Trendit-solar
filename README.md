@@ -70,7 +70,8 @@ To adjust brand colors, edit the `:root` block at the top of the `<style>` secti
 
 | Type | Value |
 |---|---|
-| Address | Shop 8, Kubwa Central Market, Kubwa, Abuja, 901101 |
+| Address (Abuja) | 78 Bakori Road, FHA Kubwa, Abuja |
+| Address (Lagos) | 67 Ikotun Egbe Road, Ejigbo, Lagos |
 | Phone (primary/WhatsApp) | 0703 545 8331 |
 | Phone (secondary) | 0806 894 3310 |
 | Email | support@trenditsystems.com.ng |
