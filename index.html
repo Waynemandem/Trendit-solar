@@ -321,6 +321,23 @@
     }
     .service-link:hover { gap: 10px; }
 
+    /* SCROLL QUOTE CARD */
+    .qcard { position: fixed; left: 20px; bottom: 20px; z-index: 900; width: 340px; max-width: calc(100vw - 40px); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 22px 20px 18px; transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility .45s; }
+    .qcard.show { transform: none; opacity: 1; visibility: visible; }
+    .qcard h3 { font-family: var(--font-display); font-size: 1.15rem; color: var(--charcoal); margin: 0 28px 4px 0; line-height: 1.25; }
+    .qcard p.qsub { font-size: 0.82rem; color: var(--text-body); margin: 0 0 14px; }
+    .qcard-close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--green-pale); color: var(--green-deep); cursor: pointer; display: grid; place-items: center; }
+    .qcard-close svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+    .qcard input, .qcard select { width: 100%; padding: 11px 12px; margin-bottom: 9px; border: 1px solid var(--border); border-radius: 10px; font: inherit; font-size: 16px; color: var(--charcoal); background: var(--cream); }
+    .qcard input:focus, .qcard select:focus { outline: 2px solid var(--green-light); outline-offset: 1px; }
+    .qcard .qbtn { width: 100%; padding: 13px; border: 0; border-radius: 100px; background: var(--green-deep); color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
+    .qcard .qbtn:disabled { opacity: .6; cursor: wait; }
+    .qcard .qerr { display: none; color: #b42318; font-size: 0.8rem; margin: 0 0 8px; }
+    .qcard .qok { display: none; text-align: center; padding: 6px 0 2px; }
+    .qcard .qok a { display: inline-block; margin-top: 10px; padding: 11px 22px; border-radius: 100px; background: #25d366; color: #fff; font-weight: 700; text-decoration: none; }
+    @media (max-width: 600px) { .qcard { left: 12px; right: 84px; bottom: 12px; width: auto; max-width: none; } }
+    @media (prefers-reduced-motion: reduce) { .qcard { transition: none; } }
+
     /* SUPPORTED BRANDS */
     #brands { padding: 48px 0; background: var(--cream); overflow: hidden; }
     #brands h2 { font-family: var(--font-display); font-size: 1.2rem; text-align: center; color: var(--charcoal); margin-bottom: 24px; }
@@ -1669,6 +1686,44 @@
 
 
   <!-- ============================================================
+       SCROLL QUOTE CARD (Formspree)
+  ============================================================ -->
+  <aside class="qcard" id="qcard" aria-label="Request a free quote" hidden>
+    <button class="qcard-close" id="qclose" aria-label="Close quote form"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></button>
+    <div id="qform-wrap">
+      <h3>Get a free solar quote in 24 hours</h3>
+      <p class="qsub">Tell us what you need. We'll call or WhatsApp you.</p>
+      <form id="qform" action="https://formspree.io/f/xrewyvbp" method="POST">
+        <input type="hidden" name="_subject" value="New quote request (scroll form)" />
+        <input type="hidden" name="source" value="Scroll quote form" />
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+        <input type="tel" name="phone" placeholder="Phone / WhatsApp number" autocomplete="tel" required />
+        <select name="city" required>
+          <option value="" disabled selected>Your city</option>
+          <option>Abuja</option>
+          <option>Lagos</option>
+          <option>Other</option>
+        </select>
+        <select name="need" required>
+          <option value="" disabled selected>What do you want to power?</option>
+          <option>Home basics (lights, fans, TV)</option>
+          <option>Home with AC or freezer</option>
+          <option>Shop or office</option>
+          <option>Not sure yet</option>
+        </select>
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
+        <p class="qerr" id="qerr">Couldn't send. Please try again or chat with us on WhatsApp.</p>
+        <button type="submit" class="qbtn" id="qbtn">Get My Free Quote</button>
+      </form>
+    </div>
+    <div class="qok" id="qok">
+      <h3 style="margin:0 0 6px">Thank you!</h3>
+      <p class="qsub" style="margin:0">We'll contact you soon. Want an instant reply?</p>
+      <a href="https://wa.me/2347035458331?text=Hello%20TrendIT%20Systems%2C%20I%20just%20requested%20a%20quote." target="_blank" rel="noopener">Chat on WhatsApp now</a>
+    </div>
+  </aside>
+
+  <!-- ============================================================
        FLOATING WHATSAPP BUTTON
   ============================================================ -->
   <a href="https://wa.me/2347035458331" target="_blank" rel="noopener" class="float-wa" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp">
@@ -1788,6 +1843,40 @@
     spinStyle.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
     document.head.appendChild(spinStyle);
 
+  // ---- Scroll quote card ----
+  (function () {
+    const card = document.getElementById('qcard'); if (!card) return;
+    const KEY = 'trendit_quote';
+    const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+    const set = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+    const st = get();
+    if (st.done || (st.closedAt && Date.now() - st.closedAt < 7 * 864e5)) return;
+    let shown = false;
+    function check() {
+      const modalOpen = document.getElementById('contactModal').classList.contains('open');
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (!shown && !modalOpen && max > 0 && window.scrollY / max > 0.6) {
+        shown = true; card.hidden = false; requestAnimationFrame(() => card.classList.add('show'));
+        window.removeEventListener('scroll', check);
+      }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+    function hide() { card.classList.remove('show'); setTimeout(() => { card.hidden = true; }, 500); }
+    document.getElementById('qclose').addEventListener('click', () => { set({ closedAt: Date.now() }); hide(); });
+    const f = document.getElementById('qform'), btn = document.getElementById('qbtn'), err = document.getElementById('qerr');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault(); err.style.display = 'none';
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
+        if (!r.ok) throw new Error();
+        document.getElementById('qform-wrap').style.display = 'none';
+        document.getElementById('qok').style.display = 'block';
+        set({ done: true });
+      } catch (x) { err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Get My Free Quote'; }
+    });
+  })();
   </script>
   <!-- ============================================================
        STRUCTURED DATA (SEO)
@@ -1836,6 +1925,7 @@
       }
     ]
   }
+  
   </script>
 
 </body>
