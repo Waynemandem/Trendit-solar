@@ -62,8 +62,15 @@ section h2{font-size:clamp(26px,6vw,36px);margin:6px 0 8px}
 .g{display:block;width:100%;margin:0 0 10px;padding:0;border:0;background:#dfe6e1;border-radius:12px;overflow:hidden;cursor:zoom-in;break-inside:avoid}
 .g img{width:100%;height:auto;transition:transform .3s}
 .g:hover img{transform:scale(1.03)}
-.brands{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px}
-.brands span{background:#fff;border:1px solid var(--border);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500}
+.trust{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.bgrid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bgrid li{display:flex;align-items:center;justify-content:center;height:78px;padding:10px;background:#fff;border:1px solid var(--border);border-radius:14px}
+.bgrid img{max-width:82%;max-height:34px;width:auto;height:auto;object-fit:contain}
+.bgrid .tall img{max-height:54px}
+.bgrid .dark{background:var(--charcoal);border-color:var(--charcoal)}
+.bgrid .alp{background:#004e6b;border-color:#004e6b}
+.bgrid .alp img{max-height:44px}
+@media(min-width:760px){.bgrid{grid-template-columns:repeat(5,1fr)}}
 .pick{background:var(--green-pale)}
 .picks{display:grid;gap:10px;grid-template-columns:repeat(3,1fr);margin-top:14px}
 .picks button{background:#fff;border:2px solid var(--green-mid);color:var(--green-deep);border-radius:var(--r);padding:18px 6px;font:700 15px var(--body);cursor:pointer}
@@ -168,7 +175,29 @@ footer b{color:var(--charcoal)}
 <button class="g" data-i="18" aria-label="Open photo: Ensky inverter with Luxwatt battery"><img src="images/work/20-t.webp" width="480" height="640" alt="Ensky inverter with Luxwatt battery" loading="lazy" decoding="async"></button>
 <button class="g" data-i="19" aria-label="Open photo: Hybrid inverter and wall battery"><img src="images/work/12-t.webp" width="360" height="640" alt="Hybrid inverter and wall battery" loading="lazy" decoding="async"></button>
   </div>
-  <div class="brands" aria-label="Brands we install"><span>Deye</span><span>SRNE</span><span>Growatt</span><span>Ensky</span><span>itel</span><span>Alpsolar</span><span>Luxwatt</span><span>Lvtopsun</span><span>Jinko</span><span>JA</span><span>Longi</span></div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+  <p class="eyebrow">Equipment</p>
+  <h2>Brands we trust</h2>
+  <p class="intro">We install equipment from well-known solar and battery makers, matched to your budget and your load.</p>
+  <ul class="bgrid" aria-label="Brands we install">
+    <li class=""><img src="images/brands/deye.webp" alt="Deye" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/growatt.webp" alt="Growatt" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/srne.webp" alt="SRNE" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/ensky.webp" alt="Ensky" loading="lazy" decoding="async"></li>
+    <li class="tall"><img src="images/brands/itel.webp" alt="Itel" loading="lazy" decoding="async"></li>
+    <li class="alp"><img src="images/brands/alpsolar.webp" alt="Alpsolar" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/luxwatt.webp" alt="Luxwatt" loading="lazy" decoding="async"></li>
+    <li class="dark"><img src="images/brands/lvtopsun.webp" alt="Lvtopsun" loading="lazy" decoding="async"></li>
+    <li class="dark"><img src="images/brands/beve.webp" alt="Beve" loading="lazy" decoding="async"></li>
+    <li class="dark"><img src="images/brands/kartel.webp" alt="Kartel" loading="lazy" decoding="async"></li>
+    <li class="tall"><img src="images/brands/bluegate.webp" alt="Bluegate" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/orheassa.webp" alt="Orheassa" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/jinko.webp" alt="Jinko" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/ja.webp" alt="JA" loading="lazy" decoding="async"></li>
+    <li class=""><img src="images/brands/longi.svg" alt="Longi" loading="lazy" decoding="async"></li>
+  </ul>
 </div></section>
 
 <section class="pick"><div class="wrap">
