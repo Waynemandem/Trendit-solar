@@ -32,6 +32,13 @@ h1,h2{font-family:var(--display);color:var(--charcoal);line-height:1.15}
 .brand{font:700 15px var(--display);color:var(--green-deep);line-height:1.1}
 .brand small{display:block;font:500 11px var(--body);color:#6b746e;letter-spacing:.02em}
 .top .btn{margin-left:auto;padding:9px 16px;min-height:40px;font-size:14px}
+.cc{background:#fff;border-bottom:1px solid var(--border);padding:12px 0;font-size:13px;line-height:1.45}
+.cc .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.cc p{flex:1 1 240px;color:var(--text)}
+.cc div{display:flex;gap:8px}
+.cc button{font:600 13px var(--body);padding:9px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.cc .y{background:var(--green-deep);color:#fff;border:0}
+.cc .n{background:#fff;color:var(--green-deep);border:1.5px solid var(--green-mid)}
 /* hero */
 .hero{background:linear-gradient(160deg,var(--green-deep),#0f2e20);color:#fff;padding:30px 0 34px}
 .hero .wrap{display:grid;gap:22px}
@@ -113,6 +120,20 @@ footer b{color:var(--charcoal)}
 @media(min-width:760px){.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}.gal{columns:4}body{padding-bottom:0}.bar{display:none}.ask{bottom:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<!-- TikTok Pixel Code Start (consent-aware) -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  var c='';try{c=localStorage.getItem('trendit_consent')||''}catch(e){}
+  if(c!=='yes')ttq.holdConsent();
+  ttq.load('DCFROIBC77U3TBBAGS9G');
+  ttq.page();
+  if(c==='no')ttq.revokeConsent();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -121,6 +142,7 @@ footer b{color:var(--charcoal)}
   <a class="btn btn-wa" data-wa="Hello TrendIT, I want a solar quote." href="#" rel="noopener">WhatsApp</a>
 </div></header>
 
+<div class="cc" id="cc" hidden><div class="wrap"><p>We use cookies and the TikTok Pixel to measure our ads and improve this page. You can accept or decline.</p><div><button class="y" id="ccY" type="button">Accept</button><button class="n" id="ccN" type="button">Decline</button></div></div></div>
 <main>
 <section class="hero"><div class="wrap">
   <div>
@@ -316,7 +338,12 @@ $('#lbC').onclick=function(){lb.classList.remove('open')};$('#lbP').onclick=func
 lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open')});
 addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');closeSheet()}if(lb.classList.contains('open')){if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)}});
 var sx=0;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
-/* TikTok Pixel goes here once the Pixel ID is provided */
+/* consent banner */
+(function(){var cc=$('#cc'),c='';safe(function(){c=localStorage.getItem('trendit_consent')||''});
+ if(!c)cc.hidden=false;
+ function pick(v){safe(function(){localStorage.setItem('trendit_consent',v)});cc.hidden=true;safe(function(){if(window.ttq)(v==='yes'?ttq.grantConsent():ttq.revokeConsent())})}
+ $('#ccY').addEventListener('click',function(){pick('yes')});$('#ccN').addEventListener('click',function(){pick('no')})})();
+
 })();
 </script>
 </body>
