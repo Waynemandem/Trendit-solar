@@ -321,6 +321,15 @@
     }
     .service-link:hover { gap: 10px; }
 
+    /* COOKIE / PIXEL CONSENT */
+    .cc { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 1500; background: #fff; color: #3b423e; border: 1px solid #e2e6e3; border-radius: 14px; padding: 14px; box-shadow: 0 12px 40px rgba(0,0,0,0.22); font-size: 0.85rem; line-height: 1.45; max-width: 560px; }
+    .cc[hidden] { display: none; }
+    .cc p { margin: 0 0 10px; }
+    .cc div { display: flex; gap: 8px; }
+    .cc button { font: 600 0.85rem 'DM Sans', sans-serif; padding: 10px 18px; border-radius: 100px; cursor: pointer; min-height: 40px; }
+    .cc .y { background: #1a4731; color: #fff; border: 0; }
+    .cc .n { background: #fff; color: #1a4731; border: 1.5px solid #2d6a4f; }
+
     /* SCROLL QUOTE CARD */
     .qcard { position: fixed; left: 20px; bottom: 20px; z-index: 900; width: 340px; max-width: calc(100vw - 40px); background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 22px 20px 18px; transform: translateY(140%); opacity: 0; visibility: hidden; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility .45s; }
     .qcard.show { transform: none; opacity: 1; visibility: visible; }
@@ -695,6 +704,20 @@
       .category-header { flex-direction: column; align-items: flex-start; }
     }
   </style>
+<!-- TikTok Pixel Code Start (consent-aware) -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  var c='';try{c=localStorage.getItem('trendit_consent')||''}catch(e){}
+  if(c!=='yes')ttq.holdConsent();
+  ttq.load('DCFROIBC77U3TBBAGS9G');
+  ttq.page();
+  if(c==='no')ttq.revokeConsent();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
 </head>
 
 <body>
@@ -1688,6 +1711,14 @@
   <!-- ============================================================
        SCROLL QUOTE CARD (Formspree)
   ============================================================ -->
+  <div class="cc" id="cc" role="dialog" aria-label="Cookie notice" hidden><p>We use cookies and the TikTok Pixel to measure our ads and improve this site. You can accept or decline.</p><div><button class="y" id="ccY" type="button">Accept</button><button class="n" id="ccN" type="button">Decline</button></div></div>
+  <script>
+  (function(){var cc=document.getElementById('cc'),c='';try{c=localStorage.getItem('trendit_consent')||''}catch(e){}
+   if(!c)cc.hidden=false;
+   function pick(v){try{localStorage.setItem('trendit_consent',v)}catch(e){}cc.hidden=true;try{if(window.ttq){v==='yes'?ttq.grantConsent():ttq.revokeConsent()}}catch(e){}}
+   document.getElementById('ccY').addEventListener('click',function(){pick('yes')});
+   document.getElementById('ccN').addEventListener('click',function(){pick('no')});})();
+  </script>
   <aside class="qcard" id="qcard" aria-label="Request a free quote" hidden>
     <button class="qcard-close" id="qclose" aria-label="Close quote form"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg></button>
     <div id="qform-wrap">
@@ -1829,6 +1860,7 @@
         if (res.ok) {
           form.style.display = 'none';
           success.classList.add('show');
+          try { if (window.ttq) { ttq.track('SubmitForm'); ttq.track('Lead'); } } catch (e) {}
         } else { throw new Error('error'); }
       } catch {
         errorBox.textContent = 'Something went wrong. Please try again or contact us on WhatsApp.';
@@ -1854,6 +1886,7 @@
     let shown = false;
     function check() {
       const modalOpen = document.getElementById('contactModal').classList.contains('open');
+      const cc = document.getElementById('cc'); if (cc && !cc.hidden) return;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (!shown && !modalOpen && max > 0 && window.scrollY / max > 0.6) {
         shown = true; card.hidden = false; requestAnimationFrame(() => card.classList.add('show'));
@@ -1874,6 +1907,7 @@
         document.getElementById('qform-wrap').style.display = 'none';
         document.getElementById('qok').style.display = 'block';
         set({ done: true });
+        try { if (window.ttq) { ttq.track('SubmitForm'); ttq.track('Lead'); } } catch (e) {}
       } catch (x) { err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Get My Free Quote'; }
     });
   })();
